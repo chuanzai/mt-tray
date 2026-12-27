@@ -1,0 +1,10 @@
+{
+  "listenPort": 12340,
+  "backendPort": 12350,
+  "modelPath": "~/Documents/Models/mlx-community/Hy-MT2-1.8B-4bit",
+  "backendCommand": "~/.local/bin/mlx_lm.server",
+  "idleMinutes": 1,
+  "autoMode": true,
+  "lanAccess": false,
+  "backendArgs": []
+}
