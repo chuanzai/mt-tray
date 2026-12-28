@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简译 — 设置</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="options-body">
+  <main class="options-shell">
+    <header class="options-header">
+      <div class="brand-mark"><img src="icons/icon48.png" alt=""></div>
+      <div>
+        <h1>简译设置</h1>
+        <p>翻译引擎默认对接本机 mt-tray，也可改成任意 OpenAI 兼容服务。</p>
+      </div>
+    </header>
+
+    <section class="options-card">
+      <div class="form-section">
+        <h2 class="section-title">翻译服务</h2>
+        <div class="field">
+          <label for="endpoint">API 地址</label>
+          <input id="endpoint" type="text" placeholder="http://127.0.0.1:1234/v1">
+          <div class="hint">mt-tray 默认地址；开启局域网访问时可改成本机局域网 IP。</div>
+        </div>
+        <div class="field">
+          <label for="model">模型名</label>
+          <input id="model" type="text" placeholder="local">
+          <div class="hint">mt-tray 会忽略此字段自动改写，随便填即可。</div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="section-title">阅读偏好</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="sourceLang">原文语言</label>
+            <select id="sourceLang"></select>
+          </div>
+          <div class="field">
+            <label for="targetLang">译文语言</label>
+            <select id="targetLang"></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="mode">显示模式</label>
+            <select id="mode">
+              <option value="bilingual">段落对照（原文下方加译文）</option>
+              <option value="replace">整页替换（原文直接换成译文）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="concurrency">并发请求数</label>
+            <input id="concurrency" type="number" min="1" max="8" step="1">
+            <div class="hint">1–8，本地模型建议 3。</div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="translationStyle">译文样式</label>
+            <select id="translationStyle">
+              <option value="native">自然（跟随原文，无背景）</option>
+              <option value="soft">柔和背景</option>
+            </select>
+            <div class="hint">自然样式深浅页面都不突兀。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="section-title">界面外观</h2>
+        <div class="field">
+          <label for="theme">主题</label>
+          <select id="theme">
+            <option value="auto">跟随系统</option>
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+          </select>
+          <div class="hint">弹窗与设置页统一生效，默认跟随系统。</div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="section-title">翻译策略</h2>
+        <div class="checks">
+          <label class="check"><input id="batchEnabled" type="checkbox"> 批量翻译（多段合并请求，更快）</label>
+          <label class="check"><input id="viewportFirst" type="checkbox"> 视口优先（先翻译可见内容）</label>
+          <label class="check"><input id="cacheEnabled" type="checkbox"> 翻译缓存（相同文本不重复请求）</label>
+          <label class="check"><input id="sameLangSkip" type="checkbox"> 跳过已是目标语言的段落</label>
+          <label class="check"><input id="mainOnly" type="checkbox"> 只翻译主要内容区（跳过导航/页眉等）</label>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="batchSize">每批段数</label>
+            <input id="batchSize" type="number" min="1" max="20" step="1">
+            <div class="hint">1–20，本地模型建议 5–10。</div>
+          </div>
+          <div class="field">
+            <label for="cacheTtlDays">缓存有效期（天）</label>
+            <input id="cacheTtlDays" type="number" min="1" max="30" step="1">
+            <div class="hint">过期缓存在下次写入时自动清理。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="save" type="button">保存设置</button>
+        <button id="test" type="button">测试连接</button>
+        <button id="reset" type="button">恢复默认</button>
+        <span id="msg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <footer class="options-footer">设置保存后即时生效</footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

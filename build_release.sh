@@ -29,6 +29,18 @@ echo "==> 写 Info.plist (版本 $VERSION)…"
 sed "s/__VERSION__/$VERSION/g" packaging/Info.plist.tpl > "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist" >/dev/null
 
+echo "==> 附带翻译插件（简译）…"
+EXT_SRC=""
+for cand in "$PWD/simple-translate" "$PWD/../simple-translate" "$HOME/Documents/GitHub-Projects/mt-tray/simple-translate" "$HOME/simple-translate"; do
+    if [ -f "$cand/manifest.json" ]; then EXT_SRC="$cand"; break; fi
+done
+if [ -n "$EXT_SRC" ]; then
+    rsync -a --exclude tools --exclude .git "$EXT_SRC"/ "$APP/Contents/Resources/extension/"
+    echo "    已附带: $EXT_SRC"
+else
+    echo "    警告: 未找到 simple-translate 扩展目录，跳过（「安装翻译插件」菜单项将报错）"
+fi
+
 echo "==> ad-hoc 签名…"
 codesign --force --sign - "$APP"
 codesign -dv "$APP" 2>&1 | head -2 || true

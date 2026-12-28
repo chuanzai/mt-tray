@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简译</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup-body">
+  <main class="stl-popup">
+    <header class="popup-header">
+      <div class="brand-mark"><img src="icons/icon48.png" alt=""></div>
+      <div class="brand-copy">
+        <h1>简译</h1>
+        <p>让阅读更从容</p>
+      </div>
+      <span id="conn" class="conn" aria-live="polite">检测中…</span>
+    </header>
+
+    <button id="toggle" class="toggle" type="button">开启翻译</button>
+
+    <div class="settings-grid">
+      <div class="field">
+        <label for="targetLang">译文语言</label>
+        <div class="select-wrap"><select id="targetLang"></select></div>
+      </div>
+      <div class="field">
+        <label for="sourceLang">原文语言</label>
+        <div class="select-wrap"><select id="sourceLang"></select></div>
+      </div>
+    </div>
+
+    <section class="mode-section">
+      <div class="section-label">显示方式</div>
+      <div class="mode-switch">
+        <label class="mode-option">
+          <input type="radio" name="mode" value="bilingual">
+          <span>段落对照</span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="mode" value="replace">
+          <span>整页替换</span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="popup-footer">
+      <a href="#" id="opts">完整设置</a>
+      <span>OpenAI 兼容服务</span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

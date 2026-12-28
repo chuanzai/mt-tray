@@ -1,0 +1,83 @@
+/* 简译 SimpleTranslate — 注入页面样式 */
+
+/* 译文默认「自然」样式：跟随原文字体与颜色，仅降低不透明度区分，
+   不加背景/边框，浅色、深色页面都不突兀（对齐沉浸式翻译的 native 主题） */
+.stl-translation {
+  box-sizing: border-box;
+  display: block;
+  font-family: inherit;
+  font-size: 0.95em;
+  line-height: 1.6;
+  margin: 4px 0;
+  color: inherit;
+  opacity: 0.72;
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+span.stl-translation {
+  display: inline;
+  margin: 0 4px;
+}
+
+/* 「柔和背景」主题：半透明底 + 左侧细线，深浅页面通用 */
+.stl-translation[data-stl-theme="soft"] {
+  background: rgba(128, 128, 128, 0.12);
+  border-left: 3px solid rgba(128, 128, 128, 0.45);
+  border-radius: 0 6px 6px 0;
+  padding: 6px 10px;
+  margin: 6px 0;
+  opacity: 1;
+}
+
+span.stl-translation[data-stl-theme="soft"] {
+  background: transparent;
+  border-left: none;
+  padding: 0 2px;
+}
+
+.stl-translation.stl-failed {
+  color: #dc2626;
+  opacity: 0.9;
+}
+
+.stl-status {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #334155;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  font: 13px/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  pointer-events: none;
+}
+
+.stl-status-cancel {
+  pointer-events: auto;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #475569;
+  font: 12px/1.4 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+.stl-status-cancel:hover { background: #f1f5f9; }
+
+.stl-status.stl-status-error {
+  border-color: #fecaca;
+  background: #fff1f2;
+  color: #b91c1c;
+}

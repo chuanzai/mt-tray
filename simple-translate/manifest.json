@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "简译 SimpleTranslate",
+  "version": "0.2.1",
+  "description": "极简网页翻译：一键把页面翻译成目标语言，翻译引擎走本地 mt-tray（OpenAI 兼容接口）。",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:1234/*", "http://localhost:1234/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "简译"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["config.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
